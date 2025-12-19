@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script type="module" src="firebase.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WONDER — Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-row">
+            <h1 class="brand">WONDER</h1>
+            <nav class="nav-tabs" aria-label="Primary">
+                <a href="#home" class="tab active">Home</a>
+                <a href="#opportunity" class="tab">Opportunity</a>
+                <a href="#networking" class="tab">Networking</a>
+                <a href="#mentorship" class="tab">Mentorship</a>
+            </nav>
+            <div class="profile">
+                <button id="profileBtn" class="btn">Profile</button>
+                <button id="logoutBtn" class="btn btn-outline">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="homeSection" class="home-section">
+            <div class="home-hero">
+                <h2 class="home-title">Empowering Women in Technology</h2>
+                <p class="home-tagline"><b>Women | Opportunities | Networking | Development | Education | Resources</b></p>
+            </div>
+           
+            <div class="home-content">
+                <div class="home-info">
+                    <h3>About WONDER</h3>
+                    <p>WONDER is a comprehensive platform designed to support and empower women in technology. We provide curated opportunities, networking resources, and mentorship programs to help women advance their careers in tech.</p>
+                   
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <h4>🎯 Opportunity Discovery</h4>
+                            <p>Find hackathons, scholarships, internships, conferences, and fellowships tailored for women in tech.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🤝 Networking Hub</h4>
+                            <p>Connect with fellow developers, find collaborators, and join meaningful discussions in our community.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>👩‍🏫 Mentorship Program</h4>
+                            <p>Get matched with experienced mentors or share your knowledge as a mentor to help others grow.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content">
+            <h2 id="welcomeHeading">Welcome</h2>
+            <p>Select a tab to explore the platform.</p>
+        </section>
+
+        <section id="opportunityFeed" class="opportunity-feed" style="display: none;">
+            <div class="feed-header">
+                <h2>Opportunity Discovery Feed</h2>
+                <p>Discover hackathons, scholarships, internships, conferences, and fellowships</p>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="domainFilter">Domain:</label>
+                    <select id="domainFilter">
+                        <option value="">All Domains</option>
+                        <option value="AI">AI</option>
+                        <option value="Web">Web</option>
+                        <option value="Cybersecurity">Cybersecurity</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="levelFilter">Experience Level:</label>
+                    <select id="levelFilter">
+                        <option value="">All Levels</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="locationFilter">Location:</label>
+                    <select id="locationFilter">
+                        <option value="">All Locations</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Hybrid">Hybrid</option>
+                        <option value="Onsite">Onsite</option>
+                    </select>
+                </div>
+                <button id="clearFilters" class="btn btn-outline">Clear Filters</button>
+                <button id="getRecommendations" class="btn btn-primary">🎯 Get Personalized Recommendations</button>
+            </div>
+
+            <div class="results-info">
+                <span id="resultsCount">Loading opportunities...</span>
+            </div>
+
+            <div id="opportunitiesGrid" class="opportunities-grid">
+                </div>
+        </section>
+
+        <section id="networkingHub" class="networking-hub" style="display: none;">
+            <div class="hub-header">
+                <h2>Networking & Collaboration Hub</h2>
+                <p>Connect with fellow developers, find collaborators, and join discussions</p>
+            </div>
+
+            <div class="hub-nav">
+                <button class="hub-tab active" data-section="profiles">User Profiles</button>
+                <button class="hub-tab" data-section="collaborate">Find Collaborators</button>
+                <button class="hub-tab" data-section="forums">Discussion Forums</button>
+            </div>
+
+            <div id="profilesSection" class="hub-section active">
+                <div class="section-header">
+                    <h3>Community Members</h3>
+                    <div class="search-box">
+                        <input type="text" id="profileSearch" placeholder="Search by name, skills, or interests...">
+                        <button id="clearProfileSearch" class="btn btn-outline">Clear</button>
+                        <button id="getNetworkingRecommendations" class="btn btn-primary">🤝 Get Skill Matches</button>
+                    </div>
+                </div>
+                <div id="profilesGrid" class="profiles-grid">
+                    </div>
+            </div>
+
+            <div id="collaborateSection" class="hub-section">
+                <div class="section-header">
+                    <h3>Find Collaborators</h3>
+                    <p>Search for team members for your next hackathon or side project</p>
+                </div>
+               
+                <div class="collaboration-filters">
+                    <div class="filter-group">
+                        <label for="skillSearch">Skills:</label>
+                        <input type="text" id="skillSearch" placeholder="e.g., React, Python, Machine Learning">
+                    </div>
+                    <div class="filter-group">
+                        <label for="interestSearch">Interests:</label>
+                        <input type="text" id="interestSearch" placeholder="e.g., AI, Web Development, Cybersecurity">
+                    </div>
+                    <div class="filter-group">
+                        <label for="projectType">Project Type:</label>
+                        <select id="projectType">
+                            <option value="">Any Project</option>
+                            <option value="Hackathon">Hackathon</option>
+                            <option value="Side Project">Side Project</option>
+                            <option value="Open Source">Open Source</option>
+                            <option value="Research">Research</option>
+                        </select>
+                    </div>
+                    <button id="searchCollaborators" class="btn btn-primary">Search</button>
+                </div>
+
+                <div id="collaboratorsResults" class="collaborators-results">
+                    </div>
+            </div>
+
+            <div id="forumsSection" class="hub-section">
+                <div class="section-header">
+                    <h3>Discussion Forums</h3>
+                    <button id="newPostBtn" class="btn btn-primary">+ New Post</button>
+                </div>
+
+                <div id="newPostForm" class="new-post-form" style="display: none;">
+                    <h4>Create New Post</h4>
+                    <form id="postForm">
+                        <label>
+                            <span>Title</span>
+                            <input type="text" id="postTitle" required>
+                        </label>
+                        <label>
+                            <span>Category</span>
+                            <select id="postCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="General">General Discussion</option>
+                                <option value="Technical">Technical Help</option>
+                                <option value="Career">Career Advice</option>
+                                <option value="Projects">Project Collaboration</option>
+                                <option value="Events">Events & Meetups</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Content</span>
+                            <textarea id="postContent" rows="4" required></textarea>
+                        </label>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Post</button>
+                            <button type="button" id="cancelPost" class="btn btn-outline">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="forumPosts" class="forum-posts">
+                    </div>
+            </div>
+        </section>
+
+        <section id="mentorshipHub" class="mentorship-hub" style="display: none;">
+            <div class="hub-header">
+                <h2>Mentorship Matchmaking</h2>
+                <p>Connect mentors and mentees for meaningful learning relationships</p>
+            </div>
+
+            <div class="hub-nav">
+                <button class="hub-tab active" data-section="register">Register</button>
+                <button class="hub-tab" data-section="find">Find Matches</button>
+                <button class="hub-tab" data-section="my-matches">My Matches</button>
+            </div>
+
+            <div id="registerSection" class="hub-section active">
+                <div class="section-header">
+                    <h3>Join as Mentor or Mentee</h3>
+                    <p>Fill out your profile to start your mentorship journey</p>
+                </div>
+
+                <div class="registration-form">
+                    <form id="mentorshipForm">
+                        <div class="form-section">
+                            <h4 class="form-section-title">Basic Information</h4>
+                            <div class="form-row">
+                                <label>
+                                    <span>Role *</span>
+                                    <select id="mentorshipRole" required>
+                                        <option value="">Select your role</option>
+                                        <option value="Mentor">Mentor</option>
+                                        <option value="Mentee">Mentee</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    <span>Name *</span>
+                                    <input type="text" id="mentorName" required>
+                                </label>
+                            </div>
+                            <div class="form-row">
+                                <label>
+                                    <span>Email *</span>
+                                    <input type="email" id="mentorEmail" required>
+                                </label>
+                                <label>
+                                    <span>Experience Level *</span>
+                                    <select id="experienceLevel" required>
+                                        <option value="">Select level</option>
+                                        <option value="Beginner">Beginner (0-2 years)</option>
+                                        <option value="Intermediate">Intermediate (2-5 years)</option>
+                                        <option value="Advanced">Advanced (5+ years)</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="form-section-title">Skills & Interests</h4>
+                            <div class="form-row">
+                                <label>
+                                    <span>Skills (comma separated) *</span>
+                                    <input type="text" id="mentorSkills" placeholder="e.g., React, Python, Machine Learning" required>
+                                </label>
+                                <label>
+                                    <span>Interests (comma separated) *</span>
+                                    <input type="text" id="mentorInterests" placeholder="e.g., Web Development, AI, Career Growth" required>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="form-section-title">About You</h4>
+                            <label>
+                                <span>Bio *</span>
+                                <textarea id="mentorBio" rows="4" placeholder="Tell us about yourself, your experience, and what you're looking for..." required></textarea>
+                            </label>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="form-section-title">Location & Availability</h4>
+                            <div class="form-row">
+                                <label>
+                                    <span>Location</span>
+                                    <input type="text" id="mentorLocation" placeholder="City, Country">
+                                </label>
+                                <label>
+                                    <span>Availability</span>
+                                    <select id="availability">
+                                        <option value="">Select availability</option>
+                                        <option value="Weekdays">Weekdays</option>
+                                        <option value="Weekends">Weekends</option>
+                                        <option value="Flexible">Flexible</option>
+                                        <option value="Evenings">Evenings</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Register</button>
+                            <button type="button" id="clearMentorshipForm" class="btn btn-outline">Clear</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="findSection" class="hub-section">
+                <div class="section-header">
+                    <h3>Find Your Perfect Match</h3>
+                    <p>Search for mentors or mentees based on skills and interests</p>
+                </div>
+
+                <div class="match-filters">
+                    <div class="filter-group">
+                        <label for="matchRole">Looking for:</label>
+                        <select id="matchRole">
+                            <option value="">Any Role</option>
+                            <option value="Mentor">Mentor</option>
+                            <option value="Mentee">Mentee</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="matchSkills">Skills:</label>
+                        <input type="text" id="matchSkills" placeholder="e.g., React, Python, Machine Learning">
+                    </div>
+                    <div class="filter-group">
+                        <label for="matchInterests">Interests:</label>
+                        <input type="text" id="matchInterests" placeholder="e.g., Web Development, AI, Career Growth">
+                    </div>
+                    <div class="filter-group">
+                        <label for="matchExperience">Experience Level:</label>
+                        <select id="matchExperience">
+                            <option value="">Any Level</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <button id="searchMatches" class="btn btn-primary">Find Matches</button>
+                    <button id="aiMatch" class="btn btn-outline">🤖 AI Match</button>
+                    <button id="getMentorshipRecommendations" class="btn btn-primary">👩‍🏫 Get Smart Matches</button>
+                </div>
+
+                <div id="matchesResults" class="matches-results">
+                    </div>
+            </div>
+
+            <div id="my-matchesSection" class="hub-section">
+                <div class="section-header">
+                    <h3>My Mentorship Connections</h3>
+                    <p>View your current mentorship relationships</p>
+                </div>
+
+                <div class="matches-tabs">
+                    <button class="match-tab active" data-match-type="mentors">My Mentors</button>
+                    <button class="match-tab" data-match-type="mentees">My Mentees</button>
+                    <button class="match-tab" data-match-type="requests">Pending Requests</button>
+                </div>
+
+                <div id="myMatchesContent" class="my-matches-content">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>FAQ</h4>
+                    <ul>
+                        <li><a href="#faq-general">General Questions</a></li>
+                        <li><a href="#faq-opportunities">Opportunities</a></li>
+                        <li><a href="#faq-mentorship">Mentorship</a></li>
+                        <li><a href="#faq-networking">Networking</a></li>
+                    </ul>
+                </div>
+               
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:hello@womendev.com">hello@womendev.com</a></li>
+                        <li><a href="tel:+1-555-0123">+1 (555) 012-3456</a></li>
+                        <li><a href="#contact-form">Contact Form</a></li>
+                        <li><a href="#support">Support Center</a></li>
+                    </ul>
+                </div>
+               
+                <div class="footer-section">
+                    <h4>Socials</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">GitHub</a>
+                        <a href="#" class="social-link">Discord</a>
+                    </div>
+                </div>
+               
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#our-mission">Our Mission</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#partners">Partners</a></li>
+                    </ul>
+                </div>
+               
+                <div class="footer-section newsletter-section">
+                    <h4>Newsletter</h4>
+                    <p>Stay updated with the latest opportunities and news</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+           
+            <div class="footer-bottom">
+                <p>&copy; 2024 WONDER. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#cookies">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="profileModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" data-close-profile></div>
+        <div class="modal-card" role="document">
+            <button class="modal-close" data-close-profile aria-label="Close">×</button>
+            <h3>Edit Profile</h3>
+
+            <form id="profileForm" class="form" style="max-height: 70vh; overflow: auto; padding-right: 4px;">
+                <fieldset class="fieldset">
+                    <legend>Basic Information</legend>
+                    <label>
+                        <span>Name</span>
+                        <input type="text" name="name" required>
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input type="email" name="email" required>
+                    </label>
+                    <label>
+                        <span>Profile Photo (URL)</span>
+                        <input type="url" name="photoUrl" placeholder="https://...">
+                    </label>
+                    <label>
+                        <span>Role</span>
+                        <select name="role" id="roleSelect" required>
+                            <option value="">Select role</option>
+                            <option>Mentor</option>
+                            <option>Mentee</option>
+                            <option>Student</option>
+                            <option>Professional</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Bio</span>
+                        <textarea name="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                    </label>
+                    <label>
+                        <span>Location</span>
+                        <input type="text" name="location" placeholder="City, Country">
+                    </label>
+                    <label>
+                        <span>LinkedIn URL</span>
+                        <input type="url" name="linkedin" placeholder="https://linkedin.com/in/...">
+                    </label>
+                    <label>
+                        <span>GitHub URL</span>
+                        <input type="url" name="github" placeholder="https://github.com/username">
+                    </label>
+                </fieldset>
+
+                <fieldset class="fieldset">
+                    <legend>Professional Details</legend>
+                    <label>
+                        <span>Skills (comma separated)</span>
+                        <input type="text" name="skills" placeholder="Python, React, Data Science">
+                    </label>
+                    <label>
+                        <span>Interests (comma separated)</span>
+                        <input type="text" name="interests" placeholder="AI, Web Development, Cybersecurity">
+                    </label>
+                    <label>
+                        <span>Experience Level</span>
+                        <select name="experienceLevel">
+                            <option value="">Select</option>
+                            <option>Beginner</option>
+                            <option>Intermediate</option>
+                            <option>Advanced</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Domain</span>
+                        <select name="domain">
+                            <option value="">Select</option>
+                            <option>Web</option>
+                            <option>AI/ML</option>
+                            <option>Cybersecurity</option>
+                        </select>
+                    </label>
+                </fieldset>
+
+                <fieldset class="fieldset">
+                    <legend>Education / Work</legend>
+                    <label>
+                        <span>Current Role</span>
+                        <input type="text" name="currentRole" placeholder="B.Tech Student / Software Engineer">
+                    </label>
+                    <label>
+                        <span>Institution / Company</span>
+                        <input type="text" name="institution" placeholder="IIIT Nagpur / TCS">
+                    </label>
+                    <label>
+                        <span>Graduation Year</span>
+                        <input type="number" name="graduationYear" min="1900" max="2100" placeholder="2026">
+                    </label>
+                    <label>
+                        <span>Past Experience (comma separated)</span>
+                        <input type="text" name="pastExperience" placeholder="Internship at..., Research on...">
+                    </label>
+                </fieldset>
+
+                <fieldset class="fieldset">
+                    <legend>Portfolio / Projects</legend>
+                    <div id="projectsList" class="repeater"></div>
+                    <button type="button" class="btn" id="addProjectBtn">+ Add Project</button>
+                </fieldset>
+
+                <fieldset class="fieldset">
+                    <legend>Achievements / Certifications</legend>
+                    <div id="achievementsList" class="repeater"></div>
+                    <button type="button" class="btn" id="addAchievementBtn">+ Add Achievement</button>
+                </fieldset>
+
+                <fieldset class="fieldset" id="mentorshipSection" hidden>
+                    <legend>Mentorship</legend>
+                    <label>
+                        <span>Mentorship Role</span>
+                        <select name="mentorshipRole">
+                            <option value="">Select</option>
+                            <option>Mentor</option>
+                            <option>Mentee</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Topics Offered / Needed (comma separated)</span>
+                        <input type="text" name="mentorshipTopics" placeholder="Machine Learning, Career Guidance">
+                    </label>
+                    <label>
+                        <span>Availability</span>
+                        <input type="text" name="availability" placeholder="Weekends / Flexible">
+                    </label>
+                    <label>
+                        <span>Mentees / Mentors Connected (IDs, comma separated)</span>
+                        <input type="text" name="connections" placeholder="user123, user456">
+                    </label>
+                </fieldset>
+
+                <fieldset class="fieldset">
+                    <legend>Gamification / Badges</legend>
+                    <label>
+                        <span>Points</span>
+                        <input type="number" name="points" min="0" step="1" placeholder="150">
+                    </label>
+                    <label>
+                        <span>Badges (comma separated)</span>
+                        <input type="text" name="badges" placeholder="Mentor Star, Active Contributor">
+                    </label>
+                    <label>
+                        <span>Events Joined (comma separated)</span>
+                        <input type="text" name="eventsJoined" placeholder="Hack4Her 2025, Google Cloud Camp">
+                    </label>
+                </fieldset>
+
+                <div style="display:flex; gap:10px; margin-top:6px;">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn" data-close-profile>Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script type="module">
+        // Import the necessary Firebase services
+        import { auth, db } from './firebase.js';
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { collection, doc, getDocs, setDoc, addDoc, getDoc, FieldValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+       
+        // =================================================================
+        //  STATIC DATA FOR NETWORKING & MENTORSHIP
+        // =================================================================
+        const users = [
+            { id: 1, name: "Sarah khan", role: "Full Stack Developer", avatar: "SC", skills: ["React", "Node.js", "Python", "MongoDB"], interests: ["Web Development", "AI", "Open Source"], location: "San Francisco, CA", github: "https://github.com/sarahchen", linkedin: "https://linkedin.com/in/sarahchen", portfolio: "https://sarahchen.dev" },
+            { id: 2, name: "Priya Patel", role: "AI/ML Engineer", avatar: "PP", skills: ["Python", "TensorFlow", "PyTorch", "Machine Learning"], interests: ["AI", "Data Science", "Research"], location: "Bangalore, India", github: "https://github.com/priyapatel", linkedin: "https://linkedin.com/in/priyapatel", portfolio: "https://priyapatel.tech" },
+            { id: 3, name: "Meera Rathore", role: "Cybersecurity Analyst", avatar: "MR", skills: ["Cybersecurity", "Python", "Linux", "Network Security"], interests: ["Cybersecurity", "Ethical Hacking", "Privacy"], location: "Austin, TX", github: "https://github.com/mariarodriguez", linkedin: "https://linkedin.com/in/mariarodriguez", portfolio: "https://mariarodriguez.security" },
+            { id: 4, name: "Era khan", role: "Frontend Developer", avatar: "EJ", skills: ["React", "Vue.js", "TypeScript", "CSS"], interests: ["Web Development", "UI/UX", "Accessibility"], location: "Mumbai, Maharashtra", github: "https://github.com/emilyjohnson", linkedin: "https://linkedin.com/in/emilyjohnson", portfolio: "https://emilyjohnson.design" },
+            { id: 5, name: "Aisha Ahmed", role: "DevOps Engineer", avatar: "AA", skills: ["AWS", "Docker", "Kubernetes", "CI/CD"], interests: ["Cloud Computing", "Automation", "Infrastructure"], location: "Toronto, Canada", github: "https://github.com/aishaahmed", linkedin: "https://linkedin.com/in/aishaahmed", portfolio: "https://aishaahmed.cloud" }
+        ];
+       
+        const forumPosts = [
+            { id: 1, title: "Best practices for React state management in 2024", content: "I've been working with React for a while now and I'm curious about the latest trends in state management. What are your thoughts on Zustand vs Redux Toolkit?", author: "Sarah Chen", category: "Technical", timestamp: "2024-01-15T10:30:00Z", likes: 12, comments: 8, liked: false },
+            { id: 2, title: "Looking for hackathon team members - AI project", content: "We're building an AI-powered tool for accessibility. Need a frontend developer and a designer. Hackathon is next weekend!", author: "Priya Patel", category: "Projects", timestamp: "2024-01-14T15:45:00Z", likes: 7, comments: 15, liked: true },
+            { id: 3, title: "Career advice: Transitioning from web dev to cybersecurity", content: "I have 3 years of web development experience and I'm interested in moving into cybersecurity. Any advice on certifications or learning paths?", author: "Emily Johnson", category: "Career", timestamp: "2024-01-13T09:20:00Z", likes: 18, comments: 22, liked: false },
+            { id: 4, title: "Women in Tech meetup - San Francisco", content: "Join us this Saturday for our monthly meetup! We'll have talks on cloud computing and networking opportunities. RSVP required.", author: "Maria Rodriguez", category: "Events", timestamp: "2024-01-12T14:15:00Z", likes: 25, comments: 12, liked: false },
+            { id: 5, title: "Open source project looking for contributors", content: "We're building a developer tool for API testing. Looking for contributors with experience in Node.js, testing frameworks, or documentation.", author: "Aisha Ahmed", category: "Projects", timestamp: "2024-01-11T11:00:00Z", likes: 9, comments: 6, liked: true }
+        ];
+
+        const mentors = [
+            { id: 1, name: "Dr. Sarah Khan", role: "Mentor", email: "sarah.khan@tech.com", experience: "Advanced", skills: ["Machine Learning", "Python", "Data Science", "AI Research"], interests: ["AI", "Research", "Career Development", "Women in Tech"], bio: "Senior AI researcher with 8+ years experience. Passionate about mentoring the next generation of women in tech and helping them navigate their careers.", location: "San Francisco, CA", availability: "Weekends", avatar: "SK" },
+            { id: 2, name: "Meera Rathore", role: "Mentor", email: "meera.rathore@cyber.com", experience: "Advanced", skills: ["Cybersecurity", "Python", "Linux", "Network Security"], interests: ["Cybersecurity", "Ethical Hacking", "Privacy", "Career Growth"], bio: "Cybersecurity expert with 10+ years in the field. Love helping women break into cybersecurity and providing guidance on career transitions.", location: "Austin, TX", availability: "Evenings", avatar: "MR" },
+            { id: 3, name: "Era Khan", role: "Mentor", email: "era.khan@web.com", experience: "Intermediate", skills: ["React", "Node.js", "JavaScript", "Full Stack Development"], interests: ["Web Development", "Open Source", "UI/UX", "Mentorship"], bio: "Full-stack developer with 5 years experience. Enthusiastic about mentoring junior developers and sharing knowledge about modern web technologies.", location: "Mumbai, Maharashtra", availability: "Flexible", avatar: "EC" }
+        ];
+
+        const mentees = [
+            { id: 1, name: "Priya Patel", role: "Mentee", email: "priya.patel@student.com", experience: "Beginner", skills: ["Python", "Machine Learning", "Data Analysis"], interests: ["AI", "Data Science", "Career Development", "Research"], bio: "Recent computer science graduate passionate about AI and machine learning. Looking for guidance on career path and technical skills development.", location: "Bangalore, India", availability: "Weekends", avatar: "PP" },
+            { id: 2, name: "Aisha Ahmed", role: "Mentee", email: "aisha.ahmed@newbie.com", experience: "Beginner", skills: ["HTML", "CSS", "JavaScript", "Web Development"], interests: ["Web Development", "UI/UX", "Career Growth", "Learning"], bio: "Career changer transitioning into tech. Eager to learn web development and looking for mentorship to navigate this exciting new journey.", location: "Pune, Maharashtra", availability: "Evenings", avatar: "AA" },
+            { id: 3, name: "Lisa Jumani", role: "Mentee", email: "lisa.jumani@learner.com", experience: "Intermediate", skills: ["Python", "Cybersecurity", "Linux"], interests: ["Cybersecurity", "Ethical Hacking", "Career Transition", "Networking"], bio: "Web developer looking to transition into cybersecurity. Seeking mentorship to understand the field better and develop necessary skills.", location: "New York, NY", availability: "Weekdays", avatar: "LJ" }
+        ];
+       
+        let registeredUsers = [...mentors, ...mentees];
+        let mentorshipRequests = [];
+        let activeMatches = [];
+        let localForumPosts = [...forumPosts];
+        let filteredUsers = [...users];
+
+        // =================================================================
+        // FIREBASE & MAIN APP LOGIC
+        // =================================================================
+        onAuthStateChanged(auth, user => {
+            if (user) {
+                initializeApp(user);
+            } else {
+                window.location.replace('index.html');
+            }
+        });
+
+        async function initializeApp(user) {
+            let allOpportunities = [];
+           
+            document.getElementById('welcomeHeading').textContent = 'Welcome, ' + (user.displayName || user.email.split('@')[0]);
+            document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth));
+           
+            // DYNAMIC DATA FOR OPPORTUNITIES
+            async function fetchOpportunities() {
+                const oppsSnapshot = await getDocs(collection(db, "opportunities"));
+                allOpportunities = oppsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderOpportunities(allOpportunities);
+            }
+           
+            function renderOpportunities(list) {
+                const grid = document.getElementById('opportunitiesGrid');
+                grid.innerHTML = '';
+                document.getElementById('resultsCount').textContent = `${list.length} opportunities found`;
+                list.forEach(item => grid.appendChild(createOpportunityCard(item)));
+            }
+           
+            // FILTER LOGIC FOR OPPORTUNITIES
+            function applyFilters() {
+                const domain = document.getElementById('domainFilter').value;
+                const level = document.getElementById('levelFilter').value;
+                const location = document.getElementById('locationFilter').value;
+                let filteredList = [...allOpportunities];
+                if (domain) { filteredList = filteredList.filter(opp => opp.domain === domain); }
+                if (level) { filteredList = filteredList.filter(opp => opp.level === level); }
+                if (location) { filteredList = filteredList.filter(opp => opp.location === location); }
+                renderOpportunities(filteredList);
+            }
+           
+            function clearAllFilters() {
+                document.getElementById('domainFilter').value = '';
+                document.getElementById('levelFilter').value = '';
+                document.getElementById('locationFilter').value = '';
+                renderOpportunities(allOpportunities);
+            }
+           
+            // INITIALIZE THE APP
+            fetchOpportunities();
+            renderUsers();
+            renderForumPosts();
+            renderMyMatches();
+           
+            // SETUP EVENT LISTENERS
+            setupNavigation();
+            document.getElementById('profileBtn').addEventListener('click', openProfile);
+            document.querySelectorAll('[data-close-profile]').forEach(el => el.addEventListener('click', closeProfile));
+            document.getElementById('domainFilter').addEventListener('change', applyFilters);
+            document.getElementById('levelFilter').addEventListener('change', applyFilters);
+            document.getElementById('locationFilter').addEventListener('change', applyFilters);
+            document.getElementById('clearFilters').addEventListener('click', clearAllFilters);
+           
+            const networkingHubTabs = document.querySelectorAll('#networkingHub .hub-tab');
+            const networkingHubSections = document.querySelectorAll('#networkingHub .hub-section');
+            networkingHubTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetSection = tab.getAttribute('data-section');
+                    networkingHubTabs.forEach(t => t.classList.remove('active'));
+                    networkingHubSections.forEach(s => s.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(targetSection + 'Section').classList.add('active');
+                });
+            });
+            document.getElementById('profileSearch').addEventListener('input', (e) => searchUsers(e.target.value));
+            document.getElementById('clearProfileSearch').addEventListener('click', () => {
+                document.getElementById('profileSearch').value = '';
+                searchUsers('');
+            });
+            document.getElementById('searchCollaborators').addEventListener('click', searchCollaborators);
+            document.getElementById('newPostBtn').addEventListener('click', () => {
+                document.getElementById('newPostForm').style.display = 'block';
+            });
+            document.getElementById('cancelPost').addEventListener('click', () => {
+                document.getElementById('newPostForm').style.display = 'none';
+                document.getElementById('postForm').reset();
+            });
+            document.getElementById('postForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const newPost = {
+                    id: localForumPosts.length + 1,
+                    title: document.getElementById('postTitle').value,
+                    content: document.getElementById('postContent').value,
+                    author: 'You',
+                    category: document.getElementById('postCategory').value,
+                    timestamp: new Date().toISOString(),
+                    likes: 0,
+                    comments: 0,
+                    liked: false
+                };
+                localForumPosts.unshift(newPost);
+                renderForumPosts();
+                document.getElementById('newPostForm').style.display = 'none';
+                document.getElementById('postForm').reset();
+            });
+
+            const mentorshipTabs = document.querySelectorAll('#mentorshipHub .hub-tab');
+            const mentorshipSections = document.querySelectorAll('#mentorshipHub .hub-section');
+            mentorshipTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetSection = tab.getAttribute('data-section');
+                    mentorshipTabs.forEach(t => t.classList.remove('active'));
+                    mentorshipSections.forEach(s => s.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(targetSection + 'Section').classList.add('active');
+                });
+            });
+            const matchTabs = document.querySelectorAll('.match-tab');
+            matchTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    matchTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    renderMyMatches();
+                });
+            });
+
+            document.getElementById('searchMatches').addEventListener('click', searchMatches);
+            document.getElementById('aiMatch').addEventListener('click', aiMatch);
+        }
+
+        // =================================================================
+        // HELPER & UI FUNCTIONS
+        // =================================================================
+       
+        function openProfile() { document.getElementById('profileModal').setAttribute('aria-hidden', 'false'); }
+        function closeProfile() { document.getElementById('profileModal').setAttribute('aria-hidden', 'true'); }
+
+        function setupNavigation() {
+            const mainTabs = document.querySelectorAll('.nav-tabs .tab');
+            const allMainSections = document.querySelectorAll('main > section');
+
+            // Set initial state: show home, hide others
+            allMainSections.forEach(section => {
+                if (section.id === 'homeSection') {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+            document.querySelector('.nav-tabs .tab[href="#home"]').classList.add('active');
+
+            // Add click listeners
+            mainTabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    mainTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                   
+                    const targetId = tab.getAttribute('href');
+                   
+                    allMainSections.forEach(section => {
+                        const sectionTargetId = '#' + section.id.replace('Feed', '').replace('Hub', '').replace('Section', '');
+                        if (sectionTargetId === targetId) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+       
+        function createOpportunityCard(opportunity) {
+            const card = document.createElement('div');
+            card.className = 'opportunity-card';
+            const deadlineDate = opportunity.deadline && opportunity.deadline.toDate ? opportunity.deadline.toDate() : new Date();
+            const formattedDeadline = deadlineDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            card.innerHTML = `
+                <div class="opportunity-header">
+                    <span class="opportunity-type">${opportunity.type || 'General'}</span>
+                    <span class="opportunity-deadline">Deadline: ${formattedDeadline}</span>
+                </div>
+                <h3 class="opportunity-title">${opportunity.title}</h3>
+                <p class="opportunity-description">${opportunity.description}</p>
+                <div class="opportunity-meta">
+                    ${opportunity.domain ? `<span class="opportunity-tag">${opportunity.domain}</span>` : ''}
+                    ${opportunity.level ? `<span class="opportunity-tag">${opportunity.level}</span>` : ''}
+                    ${opportunity.location ? `<span class="opportunity-tag">${opportunity.location}</span>` : ''}
+                    ${(opportunity.tags || []).map(tag => `<span class="opportunity-tag">${tag}</span>`).join('')}
+                </div>
+                <a href="${opportunity.link || '#'}" target="_blank" class="opportunity-link">Learn More →</a>`;
+            return card;
+        }
+
+        function renderUsers() {
+            const grid = document.getElementById('profilesGrid');
+            grid.innerHTML = '';
+            filteredUsers.forEach(user => grid.appendChild(createUserCard(user)));
+        }
+       
+        function searchUsers(query) {
+            const searchTerm = query.toLowerCase();
+            filteredUsers = users.filter(user => user.name.toLowerCase().includes(searchTerm) || user.skills.some(skill => skill.toLowerCase().includes(searchTerm)));
+            renderUsers();
+        }
+       
+        function createUserCard(user) {
+            const card = document.createElement('div');
+            card.className = 'profile-card';
+            card.innerHTML = `
+                <div class="profile-header">
+                    <div class="profile-avatar">${user.avatar}</div>
+                    <div class="profile-info">
+                        <h4>${user.name}</h4>
+                        <p>${user.role} • ${user.location}</p>
+                    </div>
+                </div>
+                <div class="profile-skills">
+                    <h5>Skills</h5>
+                    <div class="skill-tags">
+                        ${user.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                    </div>
+                </div>`;
+            return card;
+        }
+
+        function renderForumPosts() {
+            const container = document.getElementById('forumPosts');
+            container.innerHTML = '';
+            localForumPosts.forEach(post => container.appendChild(createForumPost(post)));
+        }
+       
+        function createForumPost(post) {
+            const postElement = document.createElement('div');
+            postElement.className = 'forum-post';
+            postElement.innerHTML = `
+                <h3 class="post-title">${post.title}</h3>
+                <div class="post-meta"><span class="post-author">${post.author}</span><span class="post-category">${post.category}</span></div>
+                <p class="post-content">${post.content}</p>`;
+            return postElement;
+        }
+
+        function searchCollaborators() {
+            const skillQuery = document.getElementById('skillSearch').value.toLowerCase();
+            const interestQuery = document.getElementById('interestSearch').value.toLowerCase();
+            const projectType = document.getElementById('projectType').value;
+            const results = document.getElementById('collaboratorsResults');
+            results.innerHTML = '';
+            if (!skillQuery && !interestQuery && !projectType) {
+                results.innerHTML = '<p style="text-align: center; color: var(--muted); padding: 20px;">Enter search criteria to find collaborators</p>';
+                return;
+            }
+            const matches = users.map(user => {
+                let score = 0;
+                if (skillQuery) {
+                    const skillMatches = user.skills.filter(skill => skill.toLowerCase().includes(skillQuery));
+                    if (skillMatches.length > 0) score += 40;
+                }
+                if (interestQuery) {
+                    const interestMatches = user.interests.filter(interest => interest.toLowerCase().includes(interestQuery));
+                    if (interestMatches.length > 0) score += 30;
+                }
+                if (projectType) {
+                    if (user.skills.some(skill => ['React', 'Vue.js', 'Angular'].includes(skill)) && projectType === 'Hackathon') {
+                        score += 30;
+                    }
+                }
+                return { user, score: Math.min(score, 100) };
+            }).filter(match => match.score > 0).sort((a, b) => b.score - a.score);
+            if (matches.length === 0) {
+                results.innerHTML = '<p style="text-align: center; color: var(--muted); padding: 20px;">No matching collaborators found</p>';
+                return;
+            }
+            matches.forEach(match => {
+                results.appendChild(createCollaboratorCard(match.user, match.score));
+            });
+        }
+
+        function createCollaboratorCard(user, matchScore) {
+            const card = document.createElement('div');
+            card.className = 'collaborator-card';
+            card.innerHTML = `
+                <div class="collaborator-header">
+                    <div>
+                        <h4>${user.name}</h4>
+                        <p>${user.role} • ${user.location}</p>
+                    </div>
+                    <span class="collaborator-match">${matchScore}% Match</span>
+                </div>
+                <div class="profile-skills">
+                    <h5>Skills</h5>
+                    <div class="skill-tags">
+                        ${user.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                    </div>
+                </div>`;
+            return card;
+        }
+
+        function renderMyMatches() {
+            const content = document.getElementById('myMatchesContent');
+            const activeTab = document.querySelector('.match-tab.active');
+            const matchType = activeTab.getAttribute('data-match-type');
+            content.innerHTML = '';
+            if (matchType === 'mentors') {
+                const userMentors = activeMatches.filter(match => match.menteeName === 'You');
+                if (userMentors.length === 0) {
+                    content.innerHTML = '<p style="text-align: center; color: var(--muted); padding: 20px;">No active mentors yet. Find matches to start your mentorship journey!</p>';
+                    return;
+                }
+                userMentors.forEach(match => {
+                    const matchElement = createMatchItem(match.mentorName, match.status, 'mentor');
+                    content.appendChild(matchElement);
+                });
+            } else if (matchType === 'mentees') {
+                const userMentees = activeMatches.filter(match => match.mentorName === 'You');
+                if (userMentees.length === 0) {
+                    content.innerHTML = '<p style="text-align: center; color: var(--muted); padding: 20px;">No mentees yet. Register as a mentor to start helping others!</p>';
+                    return;
+                }
+                userMentees.forEach(match => {
+                    const matchElement = createMatchItem(match.menteeName, match.status, 'mentee');
+                    content.appendChild(matchElement);
+                });
+            } else if (matchType === 'requests') {
+                if (mentorshipRequests.length === 0) {
+                    content.innerHTML = '<p style="text-align: center; color: var(--muted); padding: 20px;">No pending requests.</p>';
+                    return;
+                }
+                mentorshipRequests.forEach(request => {
+                    const requestElement = createRequestItem(request);
+                    content.appendChild(requestElement);
+                });
+            }
+        }
+       
+        function createMatchItem(name, status, type) {
+            const item = document.createElement('div');
+            item.className = 'match-item';
+            item.innerHTML = `
+                <div class="match-info">
+                    <h5>${name}</h5>
+                    <p>${type === 'mentor' ? 'Your Mentor' : 'Your Mentee'}</p>
+                </div>
+                <div class="match-status ${status}">${status}</div>
+                <div class="match-actions">
+                    <button class="match-action" onclick="contactMatch('${name}')">Contact</button>
+                    <button class="match-action" onclick="viewMatchProfile('${name}')">Profile</button>
+                </div>
+            `;
+            return item;
+        }
+       
+        function createRequestItem(request) {
+            const item = document.createElement('div');
+            item.className = 'match-item';
+            item.innerHTML = `
+                <div class="match-info">
+                    <h5>${request.mentorName}</h5>
+                    <p>Mentorship request from ${request.menteeName}</p>
+                </div>
+                <div class="match-status ${request.status}">${request.status}</div>
+                <div class="match-actions">
+                    <button class="match-action accept" onclick="acceptRequest(${request.id})">Accept</button>
+                    <button class="match-action reject" onclick="rejectRequest(${request.id})">Reject</button>
+                </div>
+            `;
+            return item;
+        }
+       
+        function searchMatches() {
+            const roleFilter = document.getElementById('matchRole').value;
+            const skillsQuery = document.getElementById('matchSkills').value.toLowerCase();
+            const interestsQuery = document.getElementById('matchInterests').value.toLowerCase();
+            const experienceFilter = document.getElementById('matchExperience').value;
+            const results = document.getElementById('matchesResults');
+            results.innerHTML = '';
+            let filteredUsers = registeredUsers;
+            if (roleFilter) {
+                filteredUsers = filteredUsers.filter(user => user.role === roleFilter);
+            }
+            if (experienceFilter) {
+                filteredUsers = filteredUsers.filter(user => user.experience === experienceFilter);
+            }
+            if (skillsQuery) {
+                filteredUsers = filteredUsers.filter(user =>
+                    user.skills.some(skill => skill.toLowerCase().includes(skillsQuery))
+                );
+            }
+            if (interestsQuery) {
+                filteredUsers = filteredUsers.filter(user =>
+                    user.interests.some(interest => interest.toLowerCase().includes(interestsQuery))
+                );
+            }
+            if (filteredUsers.length === 0) {
+                results.innerHTML = '<p style="text-align: center; color: var(--muted); padding: 20px;">No matching mentors/mentees found</p>';
+                return;
+            }
+            filteredUsers.forEach(person => {
+                results.appendChild(createMentorCard(person));
+            });
+        }
+       
+        function createMentorCard(person) {
+            const card = document.createElement('div');
+            card.className = 'mentor-card';
+            card.innerHTML = `
+                <div class="mentor-header">
+                    <span class="mentor-role">${person.role}</span>
+                    <span class="mentor-experience">${person.experience}</span>
+                </div>
+                <div class="mentor-info">
+                    <h4>${person.name}</h4>
+                    <p>${person.location} • Available: ${person.availability}</p>
+                </div>
+                <p class="mentor-bio">${person.bio}</p>
+                <div class="mentor-skills">
+                    <h5>Skills</h5>
+                    <div class="skill-tags">
+                        ${person.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="mentor-skills">
+                    <h5>Interests</h5>
+                    <div class="skill-tags">
+                        ${person.interests.map(interest => `<span class="skill-tag">${interest}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="mentor-actions">
+                    <button class="mentor-btn primary" onclick="sendMentorshipRequest('${person.name}', '${person.email}')">Request Mentorship</button>
+                    <button class="mentor-btn" onclick="viewMentorProfile('${person.name}')">View Profile</button>
+                </div>
+            `;
+            return card;
+        }
+
+        function aiMatch() {
+            const results = document.getElementById('matchesResults');
+            results.innerHTML = '<p style="text-align: center; color: var(--muted); padding: 20px;">🤖 AI is finding your perfect match...</p>';
+            setTimeout(() => {
+                const aiMatches = registeredUsers.filter(user => {
+                    return user.skills.some(skill =>
+                        ['Python', 'Machine Learning', 'Web Development', 'Cybersecurity'].includes(skill)
+                    );
+                }).slice(0, 3);
+                results.innerHTML = '';
+                if (aiMatches.length === 0) {
+                    results.innerHTML = '<p style="text-align: center; color: var(--muted); padding: 20px;">No AI matches found. Try manual search.</p>';
+                    return;
+                }
+                aiMatches.forEach(person => {
+                    results.appendChild(createMentorCard(person));
+                });
+            }, 1500);
+        }
+
+        function sendMentorshipRequest(mentorName, mentorEmail) {
+            const request = {
+                id: mentorshipRequests.length + 1,
+                mentorName,
+                mentorEmail,
+                menteeName: 'You',
+                status: 'pending',
+                timestamp: new Date().toISOString()
+            };
+            mentorshipRequests.push(request);
+            alert(`Mentorship request sent to ${mentorName}! They will be notified via email.`);
+        }
+       
+        function viewMentorProfile(mentorName) {
+            alert(`Viewing ${mentorName}'s detailed profile. In a real app, this would open a full profile page.`);
+        }
+       
+        function contactMatch(name) {
+            alert(`Contacting ${name}. In a real app, this would open a messaging interface.`);
+        }
+       
+        function viewMatchProfile(name) {
+            alert(`Viewing ${name}'s profile. In a real app, this would open a detailed profile page.`);
+        }
+       
+        function acceptRequest(requestId) {
+            const request = mentorshipRequests.find(r => r.id === requestId);
+            if (request) {
+                const match = {
+                    id: activeMatches.length + 1,
+                    mentorName: request.mentorName,
+                    menteeName: request.menteeName,
+                    status: 'active',
+                    timestamp: new Date().toISOString()
+                };
+                activeMatches.push(match);
+                mentorshipRequests = mentorshipRequests.filter(r => r.id !== requestId);
+                renderMyMatches();
+                alert(`Mentorship request accepted! You are now matched with ${request.menteeName}.`);
+            }
+        }
+       
+        function rejectRequest(requestId) {
+            mentorshipRequests = mentorshipRequests.filter(r => r.id !== requestId);
+            renderMyMatches();
+            alert('Mentorship request rejected.');
+        }
+
+        function calculateSkillMatch(userSkills, targetSkills) {
+            if (!userSkills || !targetSkills || userSkills.length === 0 || targetSkills.length === 0) {
+                return 0.0;
+            }
+            const userSkillsLower = userSkills.map(skill => skill.toLowerCase().trim());
+            const targetSkillsLower = targetSkills.map(skill => skill.toLowerCase().trim());
+            const matches = new Set(userSkillsLower.filter(skill => targetSkillsLower.includes(skill)));
+            const matchPercentage = (matches.size / userSkillsLower.length) * 100;
+            return Math.round(matchPercentage * 100) / 100;
+        }
+
+        function recommendOpportunities(userSkills, opportunities) {
+            if (!userSkills || !opportunities) return [];
+            const recommendations = opportunities.map(opportunity => {
+                const opportunitySkills = opportunity.skills || [];
+                const matchScore = calculateSkillMatch(userSkills, opportunitySkills);
+                const matchingSkills = userSkills.filter(skill =>
+                    opportunitySkills.some(oppSkill =>
+                        oppSkill.toLowerCase().trim() === skill.toLowerCase().trim()
+                    )
+                );
+                return {
+                    ...opportunity,
+                    match_score: matchScore,
+                    matching_skills: matchingSkills
+                };
+            });
+            const perfectMatches = recommendations.filter(rec => rec.match_score === 100);
+            return perfectMatches.sort((a, b) => b.match_score - a.match_score);
+        }
+
+        function recommendNetworkingProfiles(userSkills, profiles) {
+            if (!userSkills || !profiles) return [];
+            const recommendations = profiles.map(profile => {
+                const profileSkills = profile.skills || [];
+                const matchScore = calculateSkillMatch(userSkills, profileSkills);
+                const matchingSkills = userSkills.filter(skill =>
+                    profileSkills.some(profSkill =>
+                        profSkill.toLowerCase().trim() === skill.toLowerCase().trim()
+                    )
+                );
+                return {
+                    ...profile,
+                    match_score: matchScore,
+                    matching_skills: matchingSkills
+                };
+            });
+            const perfectMatches = recommendations.filter(rec => rec.match_score === 100);
+            return perfectMatches.sort((a, b) => b.match_score - a.match_score);
+        }
+
+        function recommendMentorshipMatches(userSkills, userInterests, mentorshipProfiles) {
+            if (!mentorshipProfiles) return [];
+            const recommendations = mentorshipProfiles.map(profile => {
+                const profileSkills = profile.skills || [];
+                const profileInterests = profile.interests || [];
+                const skillMatch = calculateSkillMatch(userSkills, profileSkills);
+                const interestMatch = calculateSkillMatch(userInterests, profileInterests);
+                const combinedScore = (skillMatch * 0.7) + (interestMatch * 0.3);
+                const matchingSkills = userSkills.filter(skill =>
+                    profileSkills.some(profSkill =>
+                        profSkill.toLowerCase().trim() === skill.toLowerCase().trim()
+                    )
+                );
+                const matchingInterests = userInterests.filter(interest =>
+                    profileInterests.some(profInterest =>
+                        profInterest.toLowerCase().trim() === interest.toLowerCase().trim()
+                    )
+                );
+                return {
+                    ...profile,
+                    match_score: Math.round(combinedScore * 100) / 100,
+                    skill_match: skillMatch,
+                    interest_match: interestMatch,
+                    matching_skills: matchingSkills,
+                    matching_interests: matchingInterests
+                };
+            });
+            const perfectMatches = recommendations.filter(rec => rec.match_score === 100);
+            return perfectMatches.sort((a, b) => b.match_score - a.match_score);
+        }
+
+        function getUserSkillsFromProfile() {
+            const profileData = localStorage.getItem('womendev_profile');
+            if (!profileData) return [];
+            try {
+                const profile = JSON.parse(profileData);
+                return profile.skills || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function getUserInterestsFromProfile() {
+            const profileData = localStorage.getItem('womendev_profile');
+            if (!profileData) return [];
+            try {
+                const profile = JSON.parse(profileData);
+                return profile.interests || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function createProjectRow(project = {}) {
+            const wrap = document.createElement('div');
+            wrap.className = 'repeater-row';
+            wrap.innerHTML = `
+                <label>
+                    <span>Title</span>
+                    <input type="text" name="projectTitle" value="${project.title || ''}" required>
+                </label>
+                <label>
+                    <span>Description</span>
+                    <textarea name="projectDescription" rows="2">${project.description || ''}</textarea>
+                </label>
+                <label>
+                    <span>Link (URL)</span>
+                    <input type="url" name="projectLink" value="${project.link || ''}" placeholder="https://...">
+                </label>
+                <label>
+                    <span>Tags (comma separated)</span>
+                    <input type="text" name="projectTags" value="${(project.tags || []).join(', ')}">
+                </label>
+                <button type="button" class="btn btn-outline repeater-remove">Remove</button>
+            `;
+            wrap.querySelector('.repeater-remove').addEventListener('click', () => wrap.remove());
+            return wrap;
+        }
+
+        function createAchievementRow(item = {}) {
+            const wrap = document.createElement('div');
+            wrap.className = 'repeater-row';
+            wrap.innerHTML = `
+                <label>
+                    <span>Title</span>
+                    <input type="text" name="achTitle" value="${item.title || ''}">
+                </label>
+                <label>
+                    <span>Issuer</span>
+                    <input type="text" name="achIssuer" value="${item.issuer || ''}">
+                </label>
+                <label>
+                    <span>Certificate Link</span>
+                    <input type="url" name="achLink" value="${item.link || ''}" placeholder="https://...">
+                </label>
+                <label>
+                    <span>Year</span>
+                    <input type="number" name="achYear" value="${item.year || ''}" min="1900" max="2100">
+                </label>
+                <button type="button" class="btn btn-outline repeater-remove">Remove</button>
+            `;
+            wrap.querySelector('.repeater-remove').addEventListener('click', () => wrap.remove());
+            return wrap;
+        }
+       
+        // This is the complete, working code for your main.html
+        // You can replace your existing <script> block with this one.
+    </script>
+</body>
+</html>

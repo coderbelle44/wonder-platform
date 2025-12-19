@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WONDER — Welcome</title>
+  <link rel="stylesheet" href="styles.css">
+  
+  <script type="module" src="firebase.js"></script>
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">WONDER</h1>
+    </div>
+  </header>
+
+  <main class="hero container">
+    <section class="hero-content">
+      <h2>Empowering women in technology</h2>
+      <p>
+        Join our community to learn, build, and grow your career with curated resources,
+        events, and mentorship.
+      </p>
+      <button id="openLogin" class="btn btn-primary">Login</button>
+    </section>
+  </main>
+
+  <div id="loginModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="document">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <h3>Login to WONDER</h3>
+
+      <div class="auth-options">
+        <button id="googleLogin" class="btn btn-google">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+          Continue with Google
+        </button>
+        <div class="divider"><span>or</span></div>
+      </div>
+
+      <form id="credentialsForm" class="form">
+        <label>
+          <span>Email</span>
+          <input type="email" id="username" name="username" autocomplete="username" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </label>
+        <label>
+          <span>Aadhaar Number</span>
+          <input type="text" id="aadhaar" name="aadhaar" inputmode="numeric" pattern="\d{4}\s?\d{4}\s?\d{4}" placeholder="1234 5678 9012" required>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
